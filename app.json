@@ -1,29 +1,57 @@
 {
   "expo": {
-    "name": "CalorieTrackApp",
-    "slug": "CalorieTrackApp",
+    "name": "CalorieTrack - عدّاد السعرات",
+    "slug": "calorie-track-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#6A1B9A"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.calorietrack.app"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#6A1B9A"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.calorietrack.app",
+      "versionCode": 1
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/icon.png"
+    },
+    "description": "تطبيق ذكي لتتبع السعرات الحرارية اليومية مع قائمة شاملة من الأطعمة العربية والعالمية",
+    "privacy": "public",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "keywords": [
+      "calories",
+      "health",
+      "fitness",
+      "diet",
+      "nutrition",
+      "arabic",
+      "سعرات",
+      "صحة",
+      "لياقة",
+      "حمية"
+    ],
+    "category": "health-fitness",
+    "extra": {
+      "eas": {
+        "projectId": "c750beab-8d45-4e05-bd4a-256787f13775"
+      }
     }
   }
 }
