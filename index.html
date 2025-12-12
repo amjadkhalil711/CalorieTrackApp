@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>معالم المدن</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar" aria-label="المدن">
+        <h1 style="margin: 0 0 12px; font-size: 18px">المدن</h1>
+        <ul id="city-list"></ul>
+      </aside>
+
+      <main id="main">
+        <div id="type-filter-wrapper">
+          <label for="type-filter">تصفية حسب النوع</label>
+          <select id="type-filter" aria-label="تصفية حسب النوع"></select>
+        </div>
+        <section id="landmarks-container" aria-label="المعالم"></section>
+      </main>
+    </div>
+
+    <div id="landmark-modal-root"></div>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>
