@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="تطبيق ذكي لتتبع السعرات الحرارية اليومية مع قائمة شاملة من الأطعمة العربية والعالمية">
+  <meta name="theme-color" content="#6A1B9A">
+  <title>CalorieTrack - عدّاد السعرات الذكي</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- Root element for React app -->
+  <div id="root" class="app-container">
+    
+    <!-- Sidebar Navigation (Desktop) / Stacked (Mobile) -->
+    <aside class="sidebar" role="navigation" aria-label="قائمة التنقل الرئيسية">
+      <a href="#" class="nav-item active">الرئيسية</a>
+      <a href="#" class="nav-item">تتبع اليوم</a>
+      <a href="#" class="nav-item">الأطعمة المقترحة</a>
+      <a href="#" class="nav-item">الإحصائيات</a>
+      <a href="#" class="nav-item">الإعدادات</a>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Hero Section with Gradient Background -->
+      <section class="hero" role="banner">
+        <div class="hero-content">
+          <h1>CalorieTrack</h1>
+          <p>عدّاد السعرات الذكي الخاص بك</p>
+        </div>
+      </section>
+
+      <!-- Goal Setting Section -->
+      <section class="card white-background">
+        <div class="card-header">
+          <h2 class="card-title">هدفك اليومي للسعرات الحرارية</h2>
+        </div>
+        
+        <form class="form-group">
+          <label for="daily-goal" class="form-label">أدخل هدف السعرات الحرارية اليومي</label>
+          <div class="form-row">
+            <input 
+              type="number" 
+              id="daily-goal" 
+              class="form-input" 
+              placeholder="مثال: 2000"
+              min="100"
+              max="5000"
+              aria-label="هدف السعرات الحرارية اليومي"
+            >
+            <button type="submit" class="btn btn-primary">تحديد الهدف</button>
+          </div>
+        </form>
+        
+        <p class="current-goal">
+          <strong>هدف اليوم:</strong> <span id="goal-display">لم يتم تحديد الهدف</span>
+        </p>
+      </section>
+
+      <!-- Add Food Section -->
+      <section class="card white-background">
+        <div class="card-header">
+          <h2 class="card-title">أضف وجبة لتتبعها</h2>
+        </div>
+        
+        <form class="form-group">
+          <label for="food-name" class="form-label">اسم الطعام</label>
+          <div class="form-row">
+            <input 
+              type="text" 
+              id="food-name" 
+              class="form-input" 
+              placeholder="اختر من القائمة أو اكتب اسم الطعام"
+              aria-label="اسم الطعام"
+            >
+            <button type="button" class="btn btn-primary btn-sm">قائمة</button>
+          </div>
+        </form>
+        
+        <button type="button" class="btn btn-secondary btn-block">إظهار قائمة الأطعمة المقترحة</button>
+      </section>
+
+      <!-- Info Message Alert -->
+      <div class="alert alert-success" id="info-alert" style="display: none;">
+        <strong>✓</strong>
+        <span id="alert-text"></span>
+      </div>
+
+      <!-- Daily Foods List -->
+      <section class="card white-background">
+        <div class="card-header">
+          <h2 class="card-title">وجبات اليوم</h2>
+        </div>
+        
+        <div class="foods-list" id="foods-list">
+          <!-- Sample food items (will be dynamically populated) -->
+          <div class="list-item">
+            <div class="list-item-content">
+              <div class="list-item-title">دجاج مشوي</div>
+              <div class="list-item-subtitle">صدر</div>
+            </div>
+            <div class="list-item-value">165 سعرة</div>
+            <button class="btn btn-danger btn-sm">حذف</button>
+          </div>
+
+          <div class="list-item">
+            <div class="list-item-content">
+              <div class="list-item-title">أرز أبيض</div>
+              <div class="list-item-subtitle">كوب مطبوخ</div>
+            </div>
+            <div class="list-item-value">205 سعرة</div>
+            <button class="btn btn-danger btn-sm">حذف</button>
+          </div>
+
+          <div class="list-item">
+            <div class="list-item-content">
+              <div class="list-item-title">سلطة طماطم</div>
+              <div class="list-item-subtitle">صحن</div>
+            </div>
+            <div class="list-item-value">50 سعرة</div>
+            <button class="btn btn-danger btn-sm">حذف</button>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 2px solid var(--color-gray-light);">
+          <strong>إجمالي السعرات: <span id="total-calories" style="color: var(--color-primary);">420</span></strong>
+        </div>
+      </section>
+
+      <!-- Progress Section -->
+      <section class="card white-background">
+        <div class="card-header">
+          <h2 class="card-title">التقدم</h2>
+        </div>
+        
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 21%;">
+            </div>
+          </div>
+          <p class="progress-text" id="progress-text">21%</p>
+        </div>
+
+        <div style="margin-top: var(--spacing-lg); padding: var(--spacing-md); background: rgba(0, 188, 212, 0.1); border-radius: var(--radius-md); border-right: 4px solid var(--color-accent);">
+          <p style="margin: 0; color: var(--color-gray-dark);">
+            تناولت <strong>420</strong> من <strong>2000</strong> سعرة حرارية
+          </p>
+        </div>
+      </section>
+
+      <!-- Ad Banner -->
+      <section class="card" style="text-align: center; color: rgba(255, 255, 255, 0.7);">
+        <p>
+          <em>هنا قد يعرض إعلان بنري.</em>
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Suggested Foods Modal -->
+  <div id="suggestions-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">قائمة الأطعمة المقترحة</h3>
+        <button class="modal-close" aria-label="إغلاق النافذة">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div style="display: grid; gap: var(--spacing-md);">
+          <!-- Fruits Section -->
+          <div>
+            <h4 style="color: var(--color-accent); margin-bottom: var(--spacing-md);">🍎 الفواكه</h4>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">تفاحة</div>
+              </div>
+              <div class="list-item-value">95</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">موزة</div>
+              </div>
+              <div class="list-item-value">105</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">برتقالة</div>
+              </div>
+              <div class="list-item-value">62</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+          </div>
+
+          <!-- Vegetables Section -->
+          <div>
+            <h4 style="color: var(--color-accent); margin-bottom: var(--spacing-md);">🥬 الخضروات</h4>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">خيار</div>
+              </div>
+              <div class="list-item-value">15</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">جزر</div>
+              </div>
+              <div class="list-item-value">25</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+          </div>
+
+          <!-- Arabic Foods Section -->
+          <div>
+            <h4 style="color: var(--color-accent); margin-bottom: var(--spacing-md);">🍞 أطعمة عربية</h4>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">خبز عربي</div>
+                <div class="list-item-subtitle">رغيف صغير</div>
+              </div>
+              <div class="list-item-value">160</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">دجاج مشوي</div>
+                <div class="list-item-subtitle">صدر</div>
+              </div>
+              <div class="list-item-value">165</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">أرز أبيض</div>
+                <div class="list-item-subtitle">كوب مطبوخ</div>
+              </div>
+              <div class="list-item-value">205</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">حمص</div>
+                <div class="list-item-subtitle">نصف كوب</div>
+              </div>
+              <div class="list-item-value">130</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">تبولة</div>
+                <div class="list-item-subtitle">صحن</div>
+              </div>
+              <div class="list-item-value">150</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+            <div class="list-item">
+              <div class="list-item-content">
+                <div class="list-item-title">فتوش</div>
+                <div class="list-item-subtitle">صحن</div>
+              </div>
+              <div class="list-item-value">200</div>
+              <button class="btn btn-success btn-sm">اختر</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts will be injected by Expo/React -->
+  <script>
+    // Placeholder for React app mount point
+    // When used with Expo for web, the React app will mount to #root
+    console.log('CalorieTrack Web App');
+  </script>
+</body>
+</html>
