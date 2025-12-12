@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>السياحة في اليمن</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <nav class="navbar" aria-label="Main Navigation">
+        <a class="logo" href="#hero">سياحة اليمن</a>
+        <ul class="nav-links">
+          <li><a href="#hero">الرئيسية</a></li>
+          <li><a href="#cities">المدن</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section id="hero" class="hero-section" aria-label="Hero">
+        <div class="hero-content">
+          <h1>اكتشف جمال اليمن</h1>
+          <p>تاريخ عريق ومناظر خلابة في انتظارك</p>
+          <button class="cta-button" type="button" data-open-modal>
+            ابدأ الرحلة
+          </button>
+        </div>
+      </section>
+
+      <section id="cities" class="cities-section" aria-label="Cities">
+        <h2>المدن السياحية</h2>
+
+        <div class="city-grid" id="city-grid">
+          <article class="city-card">
+            <img
+              class="city-image"
+              src="./assets/placeholder.svg"
+              alt="صورة توضيحية لمدينة صنعاء"
+              loading="lazy"
+            />
+            <h3>صنعاء</h3>
+            <p>عاصمة اليمن التاريخية.</p>
+          </article>
+
+          <article class="city-card">
+            <img
+              class="city-image"
+              src="./assets/placeholder.svg"
+              alt="صورة توضيحية لمدينة عدن"
+              loading="lazy"
+            />
+            <h3>عدن</h3>
+            <p>ثغر اليمن الباسم.</p>
+          </article>
+
+          <article class="city-card">
+            <img
+              class="city-image"
+              src="./assets/placeholder.svg"
+              alt="صورة توضيحية لجزيرة سقطرى"
+              loading="lazy"
+            />
+            <h3>سقطرى</h3>
+            <p>جزيرة الأحلام.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section" aria-label="Contact">
+        <h2>تواصل معنا</h2>
+        <p>
+          للاقتراحات أو التعاون: <a href="mailto:info@example.com">info@example.com</a>
+        </p>
+      </section>
+    </main>
+
+    <div
+      id="tourism-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+      hidden
+    >
+      <div class="modal-content">
+        <button class="close-modal" type="button" aria-label="إغلاق">
+          ×
+        </button>
+        <div id="modal-body">
+          <h3 id="modal-title">مرحباً بكم في اليمن</h3>
+          <p>استعد لتجربة لا تُنسى!</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="main-footer">
+      <p>&copy; 2025 السياحة في اليمن. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
